@@ -1,0 +1,45 @@
+name: Build and release
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle 9.9.4
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.9.4"
+
+      - name: Build mod JAR
+        run: gradle --no-daemon clean build
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v0.1.0
+        run: |
+          JAR="build/libs/limenal-field-mod-0.1.0.jar"
+          test -f "$JAR"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$JAR" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" "$JAR" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Liminal Field Mod v0.1.0" \
+              --notes "Fabric mod for Minecraft Java 26.3. Press K to fall into a custom liminal field dimension. Install Fabric Loader 0.20.1 and Fabric API 0.170.0+26.3."
+          fi
