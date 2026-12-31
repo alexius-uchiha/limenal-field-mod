@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class FieldBuilder {
-    private static final BlockState WALL = Blocks.OFF_WHITE_CONCRETE.defaultBlockState();
+    private static final BlockState WALL = Blocks.WHITE_CONCRETE.defaultBlockState();
     private static final BlockState ROOF = Blocks.DARK_OAK_PLANKS.defaultBlockState();
     private static final BlockState WINDOW = Blocks.WHITE_STAINED_GLASS_PANE.defaultBlockState();
 
