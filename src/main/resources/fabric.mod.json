@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "limenal_field",
+  "version": "${version}",
+  "name": "Liminal Field",
+  "description": "Eine stille Felddimension mit Hausern, Zaun und einem Fall-Ubergang.",
+  "authors": ["alexius-uchiha"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.alexiusuchiha.limenalfield.LimenalFieldMod"],
+    "client": ["dev.alexiusuchiha.limenalfield.LimenalFieldClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
