@@ -24,8 +24,8 @@ public final class LimenalFieldClient implements ClientModInitializer {
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (teleportKey.consumeClick()) {
-                if (client.player != null && client.screen == null) {
-                    client.setScreen(new FallTransitionScreen());
+                if (client.player != null && client.gui.screen() == null) {
+                    client.gui.setScreen(new FallTransitionScreen());
                 }
             }
         });
