@@ -1,7 +1,7 @@
 package dev.alexiusuchiha.limenalfield;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -29,14 +29,14 @@ public final class FallTransitionScreen extends Screen {
             }
         }
         if (age >= 34) {
-            Minecraft.getInstance().setScreen(null);
+            Minecraft.getInstance().gui.setScreen(null);
         }
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        int w = width;
-        int h = height;
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+        int w = graphics.guiWidth();
+        int h = graphics.guiHeight();
         int horizon = Math.max(0, h * 3 / 5 - age * 3);
         graphics.fill(0, 0, w, horizon, 0xFF91A9B6);
         graphics.fill(0, horizon, w, h, 0xFFB7AA91);
@@ -69,9 +69,9 @@ public final class FallTransitionScreen extends Screen {
         }
 
         if (age < 12) {
-            graphics.drawCenteredString(font, Component.literal("Der Boden gibt nach ..."), center, h / 4, 0xFFF4F0E7);
+            graphics.centeredText(font, Component.literal("Der Boden gibt nach ..."), center, h / 4, 0xFFF4F0E7);
         } else {
-            graphics.drawCenteredString(font, Component.literal("Liminal Field"), center, h / 4, 0xFFE5E1DA);
+            graphics.centeredText(font, Component.literal("Liminal Field"), center, h / 4, 0xFFE5E1DA);
         }
     }
 }
