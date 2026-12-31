@@ -2,9 +2,9 @@ package dev.alexiusuchiha.limenalfield;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class FieldBuilder {
     private static final BlockState WALL = Blocks.CONCRETE.white().defaultBlockState();
@@ -21,11 +21,23 @@ public final class FieldBuilder {
         }
 
         buildHouse(world, 3, 3, 4, 3, 4);
-        buildHouse(world, -14, -9, 2, 2, 3);
-        buildHouse(world, 14, -9, 2, 2, 3);
-        buildWaterTower(world, 0, 15);
-        buildPath(world, 0, -1, -22);
-        buildFence(world, -25, 25, -23, 23);
+        int[] rows = {-22, -10, 10, 22};
+        int[] outerColumns = {-27, -18, 18, 27};
+        int[] fullColumns = {-27, -18, -9, 9, 18, 27};
+        for (int z : new int[]{-22, 22}) {
+            for (int x : fullColumns) {
+                buildHouse(world, x, z, 2, 2, 3);
+            }
+        }
+        for (int z : new int[]{-10, 10}) {
+            for (int x : outerColumns) {
+                buildHouse(world, x, z, 2, 2, 3);
+            }
+        }
+
+        buildWaterTower(world, 0, 29);
+        buildPath(world, 0, -1, -33);
+        buildFence(world, -36, 36, -34, 34);
 
         world.setBlockAndUpdate(marker, Blocks.BARRIER.defaultBlockState());
     }
@@ -55,12 +67,12 @@ public final class FieldBuilder {
 
         for (int y = baseY + 1; y <= baseY + wallHeight; y++) {
             for (int x = minX; x <= maxX; x++) {
-                wallPiece(world, x, y, minZ, centerX, y - baseY, wallHeight, true);
-                wallPiece(world, x, y, maxZ, centerX, y - baseY, wallHeight, false);
+                wallPiece(world, x, y, minZ, centerX, y - baseY, true);
+                wallPiece(world, x, y, maxZ, centerX, y - baseY, false);
             }
             for (int z = minZ + 1; z < maxZ; z++) {
-                wallPiece(world, minX, y, z, centerX, y - baseY, wallHeight, false);
-                wallPiece(world, maxX, y, z, centerX, y - baseY, wallHeight, false);
+                wallPiece(world, minX, y, z, centerX, y - baseY, false);
+                wallPiece(world, maxX, y, z, centerX, y - baseY, false);
             }
         }
 
@@ -88,10 +100,7 @@ public final class FieldBuilder {
         set(world, centerX + 2, baseY + 1, minZ - 2, Blocks.SEA_LANTERN.defaultBlockState());
     }
 
-    private static void wallPiece(ServerLevel world, int x, int y, int z, int centerX, int level, int wallHeight, boolean front) {
-        if (front && x == centerX && level <= 2) {
-            return;
-        }
+    private static void wallPiece(ServerLevel world, int x, int y, int z, int centerX, int level, boolean front) {
         if (front && Math.abs(x - centerX) == 2 && level >= 2 && level <= 3) {
             set(world, x, y, z, WINDOW);
             return;
