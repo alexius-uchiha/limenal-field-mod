@@ -1,6 +1,6 @@
 # Liminal Field
 
-Eine kleine Fabric-Mod fur Minecraft Java 26.3. Mit **K** fallst du durch einen animierten Boden in eine eigene Dimension. Dort findest du sanfte grune Hugel, ein helles Farmhaus, zwei kleine Hauser, einen weissen Lattenzaun und einen Wasserturm.
+Eine Fabric-Mod fur Minecraft Java 26.3. Mit **K** fallst du in Ich-Perspektive durch eine Moosflache in eine eigene Superflat-Dimension. Dort stehen ein helles Farmhaus, zwanzig kleinere, verschlossene Hauser, ein weisser Zaun und ein Wasserturm auf endlosem Moosboden.
 
 ## Installation
 
@@ -9,11 +9,11 @@ Eine kleine Fabric-Mod fur Minecraft Java 26.3. Mit **K** fallst du durch einen 
 3. Lege die JAR in den Minecraft-Ordner `mods`.
 4. Starte Minecraft mit deinem Fabric-Profil und drucke im Spiel **K**.
 
-Der Mod muss auf dem Client und auf dem Server installiert sein. Im Einzelspieler-Modus lauft beides gemeinsam. Die Taste ist unter **Optionen → Steuerung → Tastenbelegung** einstellbar.
+Der Mod muss auf Client und Server installiert sein. Im Einzelspieler-Modus lauft beides gemeinsam. Die Taste ist unter **Optionen → Steuerung → Tastenbelegung** einstellbar. Mit K kommst du zur vorherigen Position in deiner ursprunglichen Dimension zuruck.
 
 ## Dimension
 
-Interne Kennung: `limenal_field:field`. K schaltet zwischen der Felddimension und dem Spawnpunkt der Oberwelt um.
+Interne Kennung: `limenal_field:field`. Der Boden besteht aus Moss; die Hauser haben keine Eingange und sind daher nicht begehbar.
 
 ## Kompilieren
 
