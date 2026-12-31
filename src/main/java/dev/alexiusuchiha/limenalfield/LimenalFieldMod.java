@@ -18,6 +18,10 @@ import java.util.Set;
 
 public final class LimenalFieldMod implements ModInitializer {
     public static final String MOD_ID = "limenal_field";
+
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    }
     public static final ResourceKey<Level> FIELD_DIMENSION = ResourceKey.create(
             Registries.DIMENSION,
             Identifier.fromNamespaceAndPath(MOD_ID, "field")
