@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.Heightmap;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.Level;
 
 import java.util.Set;
@@ -38,13 +38,13 @@ public final class LimenalFieldMod implements ModInitializer {
     }
 
     private static int toggle(ServerPlayer player) {
-        MinecraftServer server = player.getServer();
+        MinecraftServer server = player.level().getServer();
         if (server == null) {
             return 0;
         }
 
         ServerLevel destination;
-        boolean enteringField = !player.serverLevel().dimension().equals(FIELD_DIMENSION);
+        boolean enteringField = !player.level().dimension().equals(FIELD_DIMENSION);
         if (enteringField) {
             destination = server.getLevel(FIELD_DIMENSION);
             if (destination == null) {
@@ -60,11 +60,11 @@ public final class LimenalFieldMod implements ModInitializer {
         if (enteringField) {
             landing = new BlockPos(
                     0,
-                    destination.getHeight(Heightmap.Types.WORLD_SURFACE, 0, -6),
+                    destination.getHeightmapPos(Heightmap.Types.WORLD_SURFACE, new BlockPos(0, destination.getMinY(), -6)).getY(),
                     -6
             );
         } else {
-            landing = destination.getSharedSpawnPos();
+            landing = destination.getHeightmapPos(Heightmap.Types.WORLD_SURFACE, new BlockPos(0, destination.getMinY(), 0));
         }
 
         player.teleportTo(
@@ -74,7 +74,8 @@ public final class LimenalFieldMod implements ModInitializer {
                 landing.getZ() + 0.5,
                 Set.of(),
                 player.getYRot(),
-                player.getXRot()
+                player.getXRot(),
+                true
         );
         return Command.SINGLE_SUCCESS;
     }
