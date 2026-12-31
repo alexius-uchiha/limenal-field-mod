@@ -2,14 +2,14 @@ package dev.alexiusuchiha.limenalfield;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Heightmap;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class FieldBuilder {
-    private static final BlockState WALL = Blocks.WHITE_CONCRETE.defaultBlockState();
+    private static final BlockState WALL = Blocks.CONCRETE.white().defaultBlockState();
     private static final BlockState ROOF = Blocks.DARK_OAK_PLANKS.defaultBlockState();
-    private static final BlockState WINDOW = Blocks.WHITE_STAINED_GLASS_PANE.defaultBlockState();
+    private static final BlockState WINDOW = Blocks.STAINED_GLASS_PANE.white().defaultBlockState();
 
     private FieldBuilder() {
     }
@@ -110,7 +110,7 @@ public final class FieldBuilder {
         }
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
-                set(world, centerX + dx, baseY + 9, centerZ + dz, Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState());
+                set(world, centerX + dx, baseY + 9, centerZ + dz, Blocks.CONCRETE.lightGray().defaultBlockState());
                 set(world, centerX + dx, baseY + 13, centerZ + dz, Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState());
                 if (Math.abs(dx) == 2 || Math.abs(dz) == 2) {
                     for (int y = baseY + 10; y <= baseY + 12; y++) {
@@ -149,7 +149,7 @@ public final class FieldBuilder {
     }
 
     private static int surface(ServerLevel world, int x, int z) {
-        return world.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+        return world.getHeightmapPos(Heightmap.Types.WORLD_SURFACE, new BlockPos(x, world.getMinY(), z)).getY() - 1;
     }
 
     private static void set(ServerLevel world, int x, int y, int z, BlockState state) {
