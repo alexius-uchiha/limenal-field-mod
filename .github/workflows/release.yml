@@ -35,11 +35,10 @@ jobs:
         run: |
           JAR="build/libs/limenal-field-mod-0.1.0.jar"
           test -f "$JAR"
-          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$JAR" --repo "$GITHUB_REPOSITORY" --clobber
-          else
-            gh release create "$TAG" "$JAR" \
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" \
               --repo "$GITHUB_REPOSITORY" \
               --title "Liminal Field Mod v0.1.0" \
               --notes "Fabric mod for Minecraft Java 26.3. Press K to fall into a custom liminal field dimension. Install Fabric Loader 0.20.1 and Fabric API 0.170.0+26.3."
           fi
+          gh release upload "$TAG" "$JAR" --repo "$GITHUB_REPOSITORY" --clobber
