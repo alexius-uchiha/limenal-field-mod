@@ -111,7 +111,7 @@ public final class FieldBuilder {
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
                 set(world, centerX + dx, baseY + 9, centerZ + dz, Blocks.CONCRETE.lightGray().defaultBlockState());
-                set(world, centerX + dx, baseY + 13, centerZ + dz, Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState());
+                set(world, centerX + dx, baseY + 13, centerZ + dz, Blocks.CONCRETE.lightGray().defaultBlockState());
                 if (Math.abs(dx) == 2 || Math.abs(dz) == 2) {
                     for (int y = baseY + 10; y <= baseY + 12; y++) {
                         set(world, centerX + dx, y, centerZ + dz, Blocks.IRON_BARS.defaultBlockState());
